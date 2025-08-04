@@ -1,0 +1,127 @@
+:root {
+  --primary-bg: #1E3A5F;       /* Deep Blue */
+  --secondary-bg: #2D4D7A;     /* Slightly lighter blue */
+  --primary-color: #FFD166;    /* Warm Gold */
+  --hover-color: #F4B400;      /* Darker Gold */
+  --text-color: #ffffff;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background-color: var(--primary-bg);
+  border-bottom: 1px solid var(--primary-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Logo */
+.navbar-logo a {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+/* Links */
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.navbar-links li a {
+  font-size: 16px;
+  color: var(--text-color);
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+  text-decoration: none;
+  padding-bottom: 4px;
+  position: relative;
+}
+
+.navbar-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background-color: var(--primary-color);
+  transition: width 0.3s;
+}
+
+.navbar-links li a:hover {
+  color: var(--primary-color);
+}
+
+.navbar-links li a:hover::after {
+  width: 100%;
+}
+
+/* Logout Link/Button */
+.logout-link {
+  font-size: 16px;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+  text-decoration: none;
+  padding-bottom: 0px;
+  position: relative;
+  cursor: pointer;
+}
+
+.logout-link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background-color: var(--primary-color);
+  transition: width 0.3s;
+}
+
+.logout-link:hover {
+  color: var(--primary-color);
+}
+
+.logout-link:hover::after {
+  width: 100%;
+}
+
+.logout-btn {
+  color: #ffffff;
+  background-color: #ff4d4d; /* Red button */
+  border: none;
+  font-size: 100px;
+  cursor: pointer;
+  padding: 50px 60px;  /* Increased padding for taller button */
+  border-radius: 8px;   /* Slightly rounded corners */
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.logout-btn:hover {
+  color: var(--primary-color);
+  background-color: #e63939; /* Darker red on hover */
+  transform: scale(1.05);
+}
+
+.logout-icon {
+  cursor: pointer;
+  color: #ff4d4d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.logout-icon:hover {
+  color: #e63939;
+  transform: scale(1.2);
+}
+

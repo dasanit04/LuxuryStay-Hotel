@@ -1,0 +1,208 @@
+:root {
+  --primary-bg: #1E3A5F;       /* Deep Blue */
+  --secondary-bg: #2D4D7A;     /* Slightly lighter blue */
+  --primary-color: #FFD166;    /* Warm Gold */
+  --hover-color: #F4B400;      /* Darker Gold */
+  --text-color: #ffffff;
+  --muted-text: #dce3ef;
+}
+
+/* MAIN CONTAINER */
+.admin-panel {
+  background: linear-gradient(135deg, #1E3A5F, #2D4D7A);
+  min-height: 100vh;
+  padding: 50px 20px;
+  color: var(--text-color);
+  font-family: 'Segoe UI', sans-serif;
+  box-sizing: border-box;
+}
+
+.admin-panel h2 {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  display: inline-block;
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 30px;
+}
+.logout-btn:hover {
+  background-color: #e63939;
+  transform: scale(1.05);
+}
+
+/* TABS */
+.admin-tabs {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.admin-tabs button {
+  background-color: var(--primary-bg);
+  border: none;
+  color: var(--text-color);
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 12px 20px;
+  margin: 0 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+}
+.admin-tabs button.active {
+  background-color: var(--primary-color);
+  color: #333;
+  box-shadow: 0 0 12px rgba(255,209,102,0.6);
+}
+.admin-tabs button:hover {
+  transform: scale(1.05);
+}
+
+/* TAB CONTENT WITH ANIMATION */
+.tab-content {
+  animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SEARCH BAR */
+.search-bar {
+  max-width: 400px;
+  margin: 0 auto 20px auto;
+}
+.search-bar input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.search-bar input::placeholder {
+  color: var(--muted-text);
+}
+.search-bar input:focus {
+  border-color: var(--primary-color);
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.4);
+}
+
+/* EXPORT BUTTON */
+.export-btn {
+  display: inline-block;
+  background-color: var(--primary-color);
+  color: #333;
+  font-weight: bold;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+.export-btn:hover {
+  background-color: var(--hover-color);
+  transform: scale(1.05);
+}
+
+/* TABLE WRAPPER */
+.message-table {
+  overflow-x: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(30, 58, 95, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+/* TABLE STYLING */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--primary-bg);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+table th {
+  background-color: var(--primary-color);
+  color: #333;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  padding: 16px;
+}
+table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--muted-text);
+  font-size: 0.95rem;
+}
+
+/* Row hover effects */
+table tr {
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+table tr:nth-child(even) {
+  background-color: var(--secondary-bg);
+}
+table tr:hover {
+  background-color: rgba(255, 209, 102, 0.15);
+  transform: scale(1.01);
+}
+
+/* TABLE ACTION BUTTON */
+table button {
+  background-color: var(--primary-color);
+  color: #333;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+table button:hover {
+  background-color: var(--hover-color);
+  transform: scale(1.05);
+}
+
+/* PAGINATION */
+.pagination {
+  margin-top: 20px;
+  text-align: center;
+}
+.pagination button {
+  margin: 0 5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background: var(--primary-color);
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+.pagination button.active {
+  background: var(--hover-color);
+}
+.pagination button:hover {
+  background: var(--hover-color);
+}

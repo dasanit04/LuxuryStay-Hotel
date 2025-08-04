@@ -1,0 +1,48 @@
+:root {
+  --primary-bg: #1E3A5F;        /* Deep Blue */
+  --secondary-bg: #2D4D7A;      /* Muted Navy */
+  --primary-color: #FFD166;     /* Warm Gold */
+  --hover-color: #F4B400;       /* Deep Gold */
+  --text-color: #ffffff;        /* White */
+  --border-color: #A9C1D9;      /* Light Blue-Grey */
+  --input-bg: #324D73;          /* Slightly lighter blue */
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--hover-color);
+}
+
+button {
+  background-color: var(--primary-color);
+  color: var(--primary-bg);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: background 0.3s;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: var(--hover-color);
+}
+
+input, textarea, select {
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  border-radius: 4px;
+}

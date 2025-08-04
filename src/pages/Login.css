@@ -1,0 +1,320 @@
+:root {
+  --primary-bg: #1E3A5F;
+  --input-bg: #324D73;
+  --text-color: #ffffff;
+  --border-color: #A9C1D9;
+  --button-bg: #FFD166;
+  --button-hover: #F4B400;
+  --link-color: #FFD166;
+  --error-color: #ff4d4d;
+}
+
+/* GLOBAL FIX */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* CONTAINER */
+.login-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* ===== LEFT IMAGE WITH ANIMATION ===== */
+.login-left {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.login-overlay-text {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  color: #ffffff;
+  text-align: right;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.login-overlay-text h2 {
+  font-size: 18px;
+  color: var(--link-color);
+}
+
+.login-overlay-text p {
+  font-size: 13px;
+  color: #cccccc;
+}
+
+/* ===== RIGHT FORM ===== */
+.login-right {
+  flex: 1;
+  background-color: var(--primary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: var(--text-color);
+}
+
+/* GLASSMORPHISM FORM BOX */
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.login-box h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: var(--link-color);
+  animation: fadeInUp 0.6s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.login-box p {
+  font-size: 12px;
+  color: var(--link-color);
+  margin-bottom: 16px;
+  animation: fadeInUp 0.6s ease forwards;
+  animation-delay: 0.3s;
+}
+
+/* FORM */
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeInUp 0.8s ease forwards;
+  animation-delay: 0.4s;
+}
+
+/* ===== FLOATING LABELS ===== */
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-group input {
+  width: 100%;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 12px 10px 10px 10px;
+  font-size: 14px;
+  color: var(--text-color);
+  transition: all 0.3s ease;
+  box-sizing: border-box; /* Important fix */
+}
+
+.input-group label {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #d1dbe8;
+  font-size: 13px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+
+/* When input is focused or has content */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: 2px;
+  font-size: 10px;
+  color: var(--button-bg);
+  background-color: var(--input-bg);
+  padding: 0 4px;
+}
+
+/* Input focus effects */
+.input-group input:focus {
+  outline: none;
+  border-color: var(--button-bg);
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.6);
+  transform: scale(1.02);
+}
+
+/* ===== REMEMBER & FORGOT ===== */
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.remember-forgot a {
+  color: var(--link-color);
+}
+
+.remember-forgot a:hover {
+  text-decoration: underline;
+}
+
+/* ===== BUTTONS ===== */
+.login-btn {
+  background-color: var(--button-bg);
+  color: #333;
+  font-weight: 600;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s ease;
+  font-size: 14px;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.6s;
+}
+
+.login-btn:hover {
+  background-color: var(--button-hover);
+  transform: scale(1.05);
+}
+
+.login-btn:active {
+  transform: scale(0.97);
+}
+
+/* SHAKE ANIMATION FOR ERROR */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+.login-box.error {
+  animation: shake 0.5s;
+}
+
+/* OR DIVIDER */
+.or-divider {
+  text-align: center;
+  margin: 14px 0;
+  color: #aaa;
+  position: relative;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  display: inline-block;
+  width: 40%;
+  height: 1px;
+  background-color: #555;
+  vertical-align: middle;
+  margin: 0 6px;
+}
+
+/* GOOGLE BUTTON */
+.login-btn.google {
+  background-color: transparent;
+  color: var(--text-color);
+  border: 1px solid #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+}
+
+/* SIGNUP LINK */
+.signup-link {
+  margin-top: 14px;
+  font-size: 12px;
+  text-align: center;
+  color: #ccc;
+}
+
+.signup-link a {
+  color: var(--button-bg);
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-left,
+  .login-right {
+    width: 100%;
+    flex: unset;
+  }
+
+  .login-overlay-text {
+    position: static;
+    margin: 15px auto;
+    text-align: center;
+  }
+
+  .login-box {
+    max-width: 360px;
+    padding: 20px;
+  }
+}
+
+/* Fade-in animation */
+.fade-in {
+  animation: fadeInUp 0.8s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Shake animation on error */
+.shake {
+  animation: shake 0.6s;
+}
+
+.error-message {
+  color: var(--error-color);
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Toggle password */
+.password-group {
+  position: relative;
+}
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 14px;
+  user-select: none;
+}

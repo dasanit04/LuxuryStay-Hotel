@@ -1,0 +1,394 @@
+:root {
+  --primary-bg: #1E3A5F;       /* Deep Blue */
+  --secondary-bg: #2D4D7A;     /* Slightly lighter blue */
+  --highlight-color: #FFD166;  /* Warm Gold */
+  --hover-color: #F4B400;      /* Rich darker gold */
+  --card-bg: #243E66;          /* Blue for cards */
+  --text-color: #ffffff;
+  --muted-text: #dce3ef;
+}
+
+/* ===== Hero Section with Slideshow ===== */
+.hero {
+  height: 90vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition: background-image 1s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 95%;
+  max-width: 2000px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: rgba(30, 58, 95, 0.6);
+  padding: 2rem;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: var(--highlight-color);
+}
+
+.hero h1 span {
+  color: #ffe08c; /* lighter gold */
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: var(--text-color);
+}
+
+.hero-btn {
+  padding: 12px 28px;
+  font-size: 1rem;
+  background-color: var(--highlight-color);
+  color: #1E3A5F;
+  border-radius: 5px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.hero-btn:hover {
+  background-color: var(--hover-color);
+  transform: scale(1.05);
+}
+
+/* ===== Section Headings ===== */
+.rooms-section h2,
+.services-section h2,
+.gallery-section h2,
+.reviews-section h2,
+.booking-highlights h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: var(--highlight-color);
+  text-align: center;
+}
+
+/* ===== Rooms Section ===== */
+.rooms-section {
+  padding: 60px 20px;
+  background-color: var(--primary-bg);
+}
+
+.room-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.room-card {
+  background-color: var(--card-bg);
+  border-radius: 3px;
+  box-shadow: 0 4px 12px rgba(255, 209, 102, 0.15);
+  width: 300px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  text-align: center; /* Center all content inside */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.room-card:hover {
+  transform: translateY(-10px);
+}
+
+.room-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.room-card h3 {
+  font-size: 1.4rem;
+  margin: 15px 0 5px;
+  color: var(--highlight-color);
+}
+
+.room-card p {
+  font-size: 0.95rem;
+  padding: 0 15px 10px;
+  color: var(--muted-text);
+}
+
+.room-card .price {
+  font-weight: bold;
+  color: var(--highlight-color);
+  margin-bottom: 10px;
+}
+
+/* Style and center the button */
+.room-card button {
+  margin: 10px auto 20px auto; /* Center horizontally */
+  padding: 10px 20px;
+  background-color: var(--highlight-color);
+  color: #1E3A5F;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.room-card button:hover {
+  background-color: var(--hover-color);
+  transform: scale(1.05);
+}
+
+
+/* ===== Services Section ===== */
+/* ===== Services Section ===== */
+.services-section {
+  padding: 60px 20px;
+  background-color: var(--secondary-bg);
+}
+
+.services-carousel-wrapper {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.services-swiper {
+  padding: 20px 0;
+}
+
+.service-card {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+}
+
+.service-card img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--highlight-color);
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+
+.scroll-btn {
+  background-color: rgba(255, 209, 102, 0.8);
+  color: #1E3A5F;
+  border: none;
+  font-size: 2rem;
+  font-weight: bold;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  transition: background 0.3s;
+}
+
+.scroll-btn:hover {
+  background-color: #F4B400;
+}
+
+.service-prev { left: -60px; }
+.service-next { right: -60px; }
+
+@media (max-width: 1024px) {
+  .service-prev { left: -40px; }
+  .service-next { right: -40px; }
+}
+
+@media (max-width: 600px) {
+  .service-prev { left: -20px; }
+  .service-next { right: -20px; }
+}
+
+/* ===== Gallery Section ===== */
+.gallery-section {
+  background-color: var(--primary-bg);
+  padding: 60px 20px;
+}
+
+.gallery-marquee {
+  overflow: hidden;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 20px;
+  animation: scrollGallery 40s linear infinite;
+}
+
+.gallery-track img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(255, 209, 102, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.gallery-track img:hover {
+  transform: scale(1.05);
+}
+
+@keyframes scrollGallery {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== Reviews Section (Swiper) ===== */
+.reviews-section {
+  padding: 60px 20px;
+  background-color: var(--secondary-bg);
+}
+
+.reviews-swiper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+/* Ensures all slides are of equal height and vertically aligned */
+.swiper-slide {
+  display: flex;
+  height: auto !important;
+  align-items: stretch;
+}
+
+.review-card {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  font-style: italic;
+  color: var(--text-color);
+  transition: transform 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.review-card:hover {
+  transform: translateY(-10px);
+}
+
+.review-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.review-card h4 {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-top: 15px;
+  color: var(--highlight-color);
+  text-align: right;
+}
+
+/* Pagination bullets */
+.reviews-swiper .swiper-pagination-bullet {
+  background: var(--highlight-color);
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.reviews-swiper .swiper-pagination-bullet-active {
+  background: var(--hover-color);
+  opacity: 1;
+}
+
+/* Optional improvement: spacing between cards */
+.swiper-slide {
+  padding: 10px;
+}
+
+/* Optional improvement: make it responsive */
+@media (max-width: 768px) {
+  .review-card p,
+  .review-card h4 {
+    font-size: 0.95rem;
+  }
+
+  .review-card {
+    padding: 20px;
+  }
+}
+
+/* ===== Booking Highlights Section ===== */
+.booking-highlights {
+  padding: 60px 20px;
+  background-color: var(--primary-bg);
+}
+
+.highlight-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.highlight-card {
+  width: 240px;
+  padding: 15px;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(255, 209, 102, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.highlight-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(255, 209, 102, 0.25);
+}
+
+.highlight-card img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+}
+
+.highlight-card h4 {
+  font-size: 1.1rem;
+  color: var(--highlight-color);
+  margin-top: 10px;
+}

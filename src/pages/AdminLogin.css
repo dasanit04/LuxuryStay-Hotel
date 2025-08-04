@@ -1,0 +1,108 @@
+/* src/pages/AdminLogin.css */
+
+:root {
+  --primary-bg: #1e3a5f;
+  --secondary-bg: #2d4d7a;
+  --primary-color: #ffd166;
+  --hover-color: #f4b400;
+  --text-color: #ffffff;
+}
+
+/* PAGE LAYOUT */
+.admin-login-page {
+  min-height: 100vh;
+  background: var(--secondary-bg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Overlay for subtle darkening */
+.admin-login-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 20, 40, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 0;
+}
+
+/* GLASSMORPHIC LOGIN BOX */
+.admin-login-wrapper {
+  position: relative;
+  z-index: 1;
+  padding: 40px 30px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* TITLE */
+.admin-login-wrapper h2 {
+  margin-bottom: 30px;
+  font-size: 2rem;
+  color: var(--primary-color);
+}
+
+/* FORM INPUTS */
+.admin-login-form input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.admin-login-form input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 6px rgba(255, 209, 102, 0.5);
+}
+
+.admin-login-form input::placeholder {
+  color: #f0f0f0;
+}
+
+/* BUTTON */
+.admin-login-form button {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--primary-color);
+  border: none;
+  color: #333;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-login-form button:hover {
+  background-color: var(--hover-color);
+  transform: scale(1.05);
+}
